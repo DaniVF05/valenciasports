@@ -1,25 +1,72 @@
 <?php require BASE_PATH . 'includes/header.php'; ?>
 
-<div class="jumbotron bg-primary text-white rounded p-5 mb-4">
-  <h1 class="display-4">Bienvenido a Valencia Sports</h1>
-  <p class="lead">Tu tienda de artículos deportivos #1 en Bolivia</p>
-  <a href="<?= APP_URL ?>/catalogo" class="btn btn-light btn-lg">Ver Catálogo</a>
-</div>
-
-<h2 class="mb-4">Productos Destacados</h2>
-<div class="row">
-  <?php foreach ($productos as $p): ?>
-  <div class="col-md-4 mb-4">
-    <div class="card h-100 shadow-sm">
-      <div class="card-body">
-        <h5 class="card-title"><?= htmlspecialchars($p['nombre']) ?></h5>
-        <p class="text-muted"><?= $p['categorias']['nombre'] ?? '' ?></p>
-        <p class="fw-bold text-primary fs-5">Bs. <?= number_format($p['precio'], 2) ?></p>
-        <a href="<?= APP_URL ?>/producto/<?= $p['id'] ?>" class="btn btn-primary w-100">Ver Detalle</a>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Nueva Colección 2025</div>
+    <h1 class="hero-title">
+      Equipa<br>Tu<br><span class="accent">Victoria</span>
+    </h1>
+    <p class="hero-desc">Ropa, calzado y equipamiento deportivo de las mejores marcas del mundo. Rendimiento y estilo para atletas que no se conforman con menos.</p>
+    <div class="hero-actions">
+      <a href="<?= APP_URL ?>/catalogo" class="btn-vs btn-vs-primary">
+        <i class="fas fa-arrow-right"></i> Ver Colección
+      </a>
+      <a href="#destacados" class="btn-vs btn-vs-outline">Explorar Ahora</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">2.4K+</div>
+        <div class="hero-stat-label">Clientes</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">500+</div>
+        <div class="hero-stat-label">Productos</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">4.9</div>
+        <div class="hero-stat-label">Valoración</div>
       </div>
     </div>
   </div>
-  <?php endforeach; ?>
-</div>
+  <div class="hero-visual">
+    <div class="hero-product-card">
+      <div class="tag">Edición Limitada</div>
+      <h3>Pro Runner<br>Elite X3</h3>
+      <div class="precio">Bs. 890</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTOS DESTACADOS -->
+<section class="seccion" id="destacados" style="padding: 5rem 2rem;">
+  <div class="seccion-header">
+    <h2 class="seccion-title">Lo Mejor<br><span style="color:var(--naranja)">De La Temporada</span></h2>
+    <a href="<?= APP_URL ?>/catalogo" class="btn-vs btn-vs-ghost">
+      Ver todo el catálogo <i class="fas fa-arrow-right ms-2"></i>
+    </a>
+  </div>
+
+  <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap:1.5rem;">
+    <?php foreach ($productos as $p): ?>
+    <div class="producto-card">
+      <div class="producto-card-img">
+        <span class="categoria-tag"><?= htmlspecialchars($p['categorias']['nombre'] ?? 'Sport') ?></span>
+        <i class="fas fa-running icono-producto"></i>
+      </div>
+      <div class="producto-card-body">
+        <div class="producto-marca"><?= htmlspecialchars($p['marcas']['nombre'] ?? '') ?></div>
+        <div class="producto-nombre"><?= htmlspecialchars($p['nombre']) ?></div>
+        <div class="producto-footer">
+          <div class="producto-precio">Bs. <?= number_format($p['precio'], 2) ?></div>
+          <button class="btn-agregar" onclick='addToCart(<?= json_encode($p) ?>)' title="Agregar al carrito">
+            <i class="fas fa-plus"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <?php endforeach; ?>
+  </div>
+</section>
 
 <?php require BASE_PATH . 'includes/footer.php'; ?>
